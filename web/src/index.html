@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3fb4cc">
+<title>Nuôi Cá</title>
+<meta name="author" content="Bui Viet Anh">
+<meta name="claude:search" content="Game đại dương 3D (virtual pet, fish game). Kéo để khám phá rạn san hô, rừng rong, tàu đắm, vực sâu. Thả mười bảy loài: cá nóc mít, cá hề, cá mập trắng, cá mập đầu búa, rùa biển, bạch tuộc, mực, sứa, tôm, cua, sao biển, cá lồng đèn. Các loài tự kiếm ăn, săn đuổi, trốn và ăn lẫn nhau, thỉnh thoảng có khách tự ghé biển.">
+<style>/*CSS*/</style>
+</head>
+<body>
+<canvas id="tank" aria-label="Đại dương. Kéo để di chuyển, cuộn hoặc chụm để phóng to, chạm vào cá để xem, chạm vào con đang bị rình để cứu."></canvas>
+<!-- Mọi thứ nhìn thấy đều là vật 3D vẽ trong canvas. Các nút dưới đây trong suốt: giữ chỗ, nhận chạm, và cho trình đọc màn hình. -->
+<div id="ui">
+  <section id="card" aria-label="Con cá đang chọn"><p id="about" class="sr"></p><button id="close" aria-label="Đóng"></button><button id="pet" aria-pressed="false"></button><button id="follow" aria-pressed="false" aria-label="Bơi theo"></button></section>
+  <button id="clam" aria-expanded="false" aria-controls="release" aria-label="Thả cá"></button>
+  <section id="release" aria-label="Chọn loài để thả"></section>
+  <button id="deco" aria-expanded="false" aria-controls="shelf" aria-label="Rương đồ trang trí"></button>
+  <section id="shelf" aria-label="Chọn đồ để đặt xuống đáy biển"></section>
+  <button id="sound" aria-pressed="true"></button>
+  <nav id="zones" aria-label="Các vùng biển"></nav>
+  <button id="compass" aria-expanded="false" aria-controls="zones" aria-label="La bàn, đi tới vùng khác"></button>
+</div>
+<div id="toast" class="sr" role="status"></div>
+<div id="share"><claude-share></claude-share></div>
+<div id="lab" hidden></div>
+<div id="load">Đang mở ra đại dương</div>
+<!--DATA-->
+<script type="module">/*JS*/</script>
+</body>
+</html>

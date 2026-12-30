@@ -1,0 +1,11 @@
+# Riêng cho máy này, không đưa lên mạng
+ios/Local.xcconfig
+ios/*.xcodeproj/
+.claude/
+.DS_Store
+xcuserdata/
+__pycache__/
+
+# Bản sao lưu cũ và file tạm của Blender
+web/ban-*/
+*.blend1

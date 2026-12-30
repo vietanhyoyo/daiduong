@@ -1,0 +1,53 @@
+name: NuoiCa
+options:
+  bundleIdPrefix: com.nuoica
+  deploymentTarget: { iOS: "18.0" }
+  createIntermediateGroups: true
+configFiles: { Debug: Local.xcconfig, Release: Local.xcconfig }
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  NuoiCa:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    dependencies: [{ target: FishWidget }]
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: com.nuoica.app, ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon }
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Nuôi Cá
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIBackgroundModes: [audio]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        SharedKeychainGroup: $(AppIdentifierPrefix)com.nuoica.shared
+        UIAppFonts: [FishBlink.ttf]
+    entitlements: &ent
+      path: App/NuoiCa.entitlements
+      properties: { keychain-access-groups: [$(AppIdentifierPrefix)com.nuoica.shared] }
+  FishWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared]
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: com.nuoica.app.widget }
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Nuôi Cá
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+        SharedKeychainGroup: $(AppIdentifierPrefix)com.nuoica.shared
+        UIAppFonts: [FishBlink.ttf, SwimM00.ttf, SwimM01.ttf, SwimM02.ttf, SwimM03.ttf, SwimM04.ttf, SwimM05.ttf, SwimM06.ttf, SwimM07.ttf, SwimM08.ttf, SwimM09.ttf, SwimM10.ttf, SwimM11.ttf, SwimM12.ttf, SwimM13.ttf, SwimM14.ttf, SwimM15.ttf, SwimM16.ttf, SwimM17.ttf, SwimM18.ttf, SwimM19.ttf, SwimM20.ttf, SwimM21.ttf, SwimM22.ttf, SwimM23.ttf, SwimM24.ttf, SwimM25.ttf, SwimM26.ttf, SwimM27.ttf, SwimM28.ttf, SwimM29.ttf, SwimM30.ttf, SwimM31.ttf, SwimM32.ttf, SwimM33.ttf, SwimM34.ttf, SwimM35.ttf, SwimM36.ttf, SwimM37.ttf, SwimM38.ttf, SwimM39.ttf, SwimS00.ttf, SwimS01.ttf, SwimS02.ttf, SwimS03.ttf, SwimS04.ttf, SwimS05.ttf, SwimS06.ttf, SwimS07.ttf, SwimS08.ttf, SwimS09.ttf, SwimS10.ttf, SwimS11.ttf, SwimS12.ttf, SwimS13.ttf, SwimS14.ttf, SwimS15.ttf, SwimS16.ttf, SwimS17.ttf, SwimS18.ttf, SwimS19.ttf, SwimS20.ttf, SwimS21.ttf, SwimS22.ttf, SwimS23.ttf, SwimS24.ttf, SwimS25.ttf, SwimS26.ttf, SwimS27.ttf, SwimS28.ttf, SwimS29.ttf, SwimS30.ttf, SwimS31.ttf, SwimS32.ttf, SwimS33.ttf, SwimS34.ttf, SwimS35.ttf, SwimS36.ttf, SwimS37.ttf, SwimS38.ttf, SwimS39.ttf]
+    entitlements:
+      path: Widget/FishWidget.entitlements
+      properties: { keychain-access-groups: [$(AppIdentifierPrefix)com.nuoica.shared] }
